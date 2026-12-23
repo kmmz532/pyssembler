@@ -30,7 +30,7 @@ class Assembler:
             if "_start:" in line:
                 self.pc = i - 1
 
-            parts = re.split(r'[,\s]+', line) # 例: ["ADD", "R1", "R2"] みたいな感じに命令を分割
+            parts = re.findall(r'"(?:\\.|[^"\\])*"|[^,\s]+', line) # 引用符内の空白やカンマは区切りとして扱わない
             instructions.append(parts) # 命令リストに追加
     
         return instructions
