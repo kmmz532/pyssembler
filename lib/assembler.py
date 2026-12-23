@@ -26,11 +26,10 @@ class Assembler:
             if not line or line.startswith(";"): # 空行 or コメント行ならスキップ
                 continue
 
-            # _startラベルを見つけたらプログラムカウンタをその行に設定
-            if "_start:" in line:
-                self.pc = i - 1
-
             parts = re.findall(r'"(?:\\.|[^"\\])*"|[^,\s]+', line) # 引用符内の空白やカンマは区切りとして扱わない
+            # PC はフィルタリング後の命令リスト基準。コメント・空行を除いた位置を使う。
+            if parts and parts[0].upper() == "_START:":
+                self.pc = len(instructions)
             instructions.append(parts) # 命令リストに追加
     
         return instructions
