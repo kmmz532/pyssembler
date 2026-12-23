@@ -20,7 +20,7 @@ class Assembler:
     def parse(self, lines):
         """字句解析"""
         instructions = []
-        for i, line in enumerate(lines):
+        for line in lines:
             line = line.strip() # 前後の空白や改行を取り除く
 
             if not line or line.startswith(";"): # 空行 or コメント行ならスキップ
