@@ -1,4 +1,6 @@
 # Pyssembler
+
+![Pyssembler の実行画面](assets/screenshot.svg)
 ロマンで作ったやつです。なので、実用性はなく、遊び目的で作ったしょぼいものです。
 
 PyssemblerはPython上で動くインタプリタの疑似アセンブラ言語です。<br>
