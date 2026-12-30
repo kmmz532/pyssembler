@@ -18,4 +18,4 @@ class StoreInstruction(AbstractInstruction):
 
     @classmethod
     def from_parts(cls, parts):
-        return cls(parts[1], int(parts[2]))
+        return cls(parts[1], int(parts[2], 0))
