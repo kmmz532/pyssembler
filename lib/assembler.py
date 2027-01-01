@@ -50,6 +50,7 @@ class Assembler:
         
         # 命令の処理
         while pc < len(instructions):
+            self.pc = pc  # CALL が現在の命令位置を参照できるようにする
             parts = instructions[pc]
             command = parts[0].upper()
             
@@ -84,6 +85,8 @@ class Assembler:
             else:
                 print(f"Unknown instruction: {command}")
                 pc += 1
+
+        self.pc = pc
 
     def register_labels(self, instructions):
         """ラベルの記録"""
